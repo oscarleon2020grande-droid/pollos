@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Pollo Dorado - Mejor Pollo Asado de la Ciudad</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-drumstick-bite"></i>
+                    <span>El Pollo Dorado</span>
+                </div>
+                
+                <nav class="nav" id="nav">
+                    <a href="#inicio" class="nav-link">Inicio</a>
+                    <a href="#menu" class="nav-link">Menú</a>
+                    <a href="#sobre-nosotros" class="nav-link">Sobre Nosotros</a>
+                    <a href="#promociones" class="nav-link">Promociones</a>
+                    <a href="#contacto" class="nav-link">Contacto</a>
+                </nav>
+
+                <div class="header-actions">
+                    <button class="btn-carrito" id="btn-carrito">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="carrito-contador" id="carrito-contador">0</span>
+                    </button>
+                    <button class="btn-ordenar">Ordenar Ahora</button>
+                    <button class="hamburger" id="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1 class="hero-title">El Mejor Pollo Asado de la Ciudad</h1>
+            <p class="hero-subtitle">Delicioso, jugoso y preparado con amor</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" id="btn-ordenar-hero">Ordenar Ahora</button>
+                <button class="btn btn-secondary" id="btn-menu-hero">Ver Menú</button>
+            </div>
+        </div>
+        <div class="hero-overlay"></div>
+    </section>
+
+    <!-- Sobre Nosotros -->
+    <section class="sobre-nosotros" id="sobre-nosotros">
+        <div class="container">
+            <div class="sobre-content">
+                <div class="sobre-texto">
+                    <h2>Sobre Nosotros</h2>
+                    <p>En El Pollo Dorado, llevamos más de 15 años deleitando a nuestros clientes con el mejor pollo asado de la ciudad. Utilizamos ingredientes frescos de la más alta calidad y nuestras recetas secretas que han sido perfeccionadas a lo largo de los años.</p>
+                    <p>Nuestro compromiso es ofrecerte no solo comida deliciosa, sino también un servicio excepcional. Cada pollo es asado lentamente para garantizar que sea jugoso, tierno y lleno de sabor.</p>
+                    <div class="valores">
+                        <div class="valor">
+                            <i class="fas fa-heart"></i>
+                            <h3>Calidad</h3>
+                            <p>Ingredientes frescos y de primera calidad</p>
+                        </div>
+                        <div class="valor">
+                            <i class="fas fa-clock"></i>
+                            <h3>Rapidez</h3>
+                            <p>Servicio rápido sin comprometer la calidad</p>
+                        </div>
+                        <div class="valor">
+                            <i class="fas fa-smile"></i>
+                            <h3>Satisfacción</h3>
+                            <p>Tu satisfacción es nuestra prioridad</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="sobre-imagen">
+                    <img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=500&h=500&fit=crop" alt="Pollo Asado">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menú / Productos -->
+    <section class="menu" id="menu">
+        <div class="container">
+            <h2 class="section-title">Nuestro Menú</h2>
+            
+            <div class="filtros">
+                <button class="filtro-btn active" data-filtro="todos">Todos</button>
+                <button class="filtro-btn" data-filtro="pollos">Pollos</button>
+                <button class="filtro-btn" data-filtro="combos">Combos</button>
+                <button class="filtro-btn" data-filtro="acompañamientos">Acompañamientos</button>
+                <button class="filtro-btn" data-filtro="bebidas">Bebidas</button>
+            </div>
+
+            <div class="productos-grid" id="productos-grid">
+                <!-- Los productos se cargarán aquí con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Promociones -->
+    <section class="promociones" id="promociones">
+        <div class="container">
+            <h2 class="section-title">Promociones Especiales</h2>
+            <div class="promociones-grid" id="promociones-grid">
+                <!-- Las promociones se cargarán aquí con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería -->
+    <section class="galeria" id="galeria">
+        <div class="container">
+            <h2 class="section-title">Galería</h2>
+            <div class="galeria-grid" id="galeria-grid">
+                <!-- Las imágenes se cargarán aquí con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Galería -->
+    <div class="modal-galeria" id="modal-galeria">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <button class="modal-prev" id="modal-prev">&#10094;</button>
+            <img id="modal-imagen" src="" alt="">
+            <button class="modal-next" id="modal-next">&#10095;</button>
+        </div>
+    </div>
+
+    <!-- Testimonios -->
+    <section class="testimonios" id="testimonios">
+        <div class="container">
+            <h2 class="section-title">Lo Que Dicen Nuestros Clientes</h2>
+            <div class="testimonios-grid" id="testimonios-grid">
+                <!-- Los testimonios se cargarán aquí con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulario de Pedidos -->
+    <section class="pedidos" id="pedidos">
+        <div class="container">
+            <h2 class="section-title">Realiza Tu Pedido</h2>
+            <div class="pedidos-content">
+                <form class="formulario-pedidos" id="formulario-pedidos">
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo *</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                        <span class="error" id="error-nombre"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefono">Teléfono *</label>
+                        <input type="tel" id="telefono" name="telefono" required>
+                        <span class="error" id="error-telefono"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico</label>
+                        <input type="email" id="email" name="email">
+                        <span class="error" id="error-email"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="direccion">Dirección de Entrega *</label>
+                        <input type="text" id="direccion" name="direccion" required>
+                        <span class="error" id="error-direccion"></span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tipo-pedido">Tipo de Pedido *</label>
+                            <select id="tipo-pedido" name="tipo-pedido" required>
+                                <option value="">Selecciona una opción</option>
+                                <option value="para-llevar">Para Llevar</option>
+                                <option value="entrega">Entrega a Domicilio</option>
+                            </select>
+                            <span class="error" id="error-tipo-pedido"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="horario">Horario Preferido *</label>
+                            <input type="time" id="horario" name="horario" required>
+                            <span class="error" id="error-horario"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notas">Notas Especiales</label>
+                        <textarea id="notas" name="notas" rows="4" placeholder="Ej: Sin cebolla, extra picante..."></textarea>
+                    </div>
+<div class="form-group">
+    <h3>Total a Pagar</h3>
+    <p style="font-size: 1.5rem; font-weight: bold;">
+        S/. <span id="total-pago">0.00</span>
+    </p>
+</div>
+
+<div class="form-group">
+    <label for="metodo-pago">Método de Pago *</label>
+    <select id="metodo-pago" required>
+        <option value="">Selecciona una opción</option>
+        <option value="efectivo">Efectivo</option>
+        <option value="tarjeta">Tarjeta</option>
+        <option value="transferencia">Transferencia</option>
+    </select>
+</div>
+
+<div id="pago-tarjeta" style="display:none;">
+    <div class="form-group">
+        <label>Número de Tarjeta</label>
+        <input type="text" id="tarjeta" maxlength="16">
+    </div>
+
+    <div class="form-group">
+        <label>Fecha de Expiración</label>
+        <div class="form-row">
+    <div class="form-group">
+        <label>Mes de Expiración</label>
+        <input type="number" id="mes-exp" placeholder="MM" min="1" max="12">
+    </div>
+
+    <div class="form-group">
+        <label>Año de Expiración</label>
+        <input type="number" id="anio-exp" placeholder="YYYY" min="2024" max="2035">
+    </div>
+</div>
+    </div>
+
+    <div class="form-group">
+        <label>CVV</label>
+        <input type="password" id="cvv" maxlength="3">
+    </div>
+</div>
+                    <button type="submit" class="btn btn-primary btn-submit">Enviar Pedido</button>
+                   
+                </form>
+
+                <div class="info-contacto">
+                    <h3>Información de Contacto</h3>
+                    <div class="contacto-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <p>Teléfono</p>
+                            <a href="tel:+51987654321">+51 987 654 321</a>
+                        </div>
+                    </div>
+                    <div class="contacto-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <p>WhatsApp</p>
+                            <a href="https://wa.me/51987654321" target="_blank">+51 987 654 321</a>
+                        </div>
+                    </div>
+                    <div class="contacto-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <p>Correo</p>
+                            <a href="mailto:info@elpollodomado.com">info@elpollodomado.com</a>
+                        </div>
+                    </div>
+                    <div class="contacto-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <p>Dirección</p>
+                            <p>Av. Principal 123, Lima, Perú</p>
+                        </div>
+                    </div>
+                    <div class="contacto-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <p>Horarios</p>
+                            <p>Lunes a Domingo: 11:00 AM - 10:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mapa -->
+    <section class="mapa" id="contacto">
+        <div class="container">
+            <h2 class="section-title">Ubicación</h2>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.823662447329!2d-77.03099!3d-12.04693!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c8b8b8b8b8b9%3A0x0!2sAv.%20Principal%20123%2C%20Lima!5e0!3m2!1ses!2spe!4v1234567890" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </section>
+
+    <!-- Carrito Modal -->
+    <div class="modal-carrito" id="modal-carrito">
+        <div class="modal-carrito-content">
+            <button class="modal-close" id="carrito-close">&times;</button>
+            <h2>Tu Carrito</h2>
+            <div class="carrito-items" id="carrito-items">
+                <!-- Los items del carrito se cargarán aquí -->
+            </div>
+            <div class="carrito-total">
+                <p>Total: <span id="carrito-total">S/. 0.00</span></p>
+            </div>
+            <button class="btn btn-primary btn-checkout" id="btn-checkout">Proceder al Pago</button>
+        </div>
+    </div>
+
+    <!-- Botones Flotantes -->
+    <div class="botones-flotantes">
+        <a href="https://wa.me/51987654321" class="btn-flotante whatsapp" target="_blank" title="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <div class="btn-flotante redes" id="btn-redes" title="Redes Sociales">
+            <i class="fas fa-share-alt"></i>
+            <div class="redes-menu" id="redes-menu">
+                <a href="https://facebook.com" target="_blank" title="Facebook">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                <a href="https://instagram.com" target="_blank" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://tiktok.com" target="_blank" title="TikTok">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>El Pollo Dorado</h3>
+                    <p>El mejor pollo asado de la ciudad, preparado con amor y los mejores ingredientes.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#menu">Menú</a></li>
+                        <li><a href="#sobre-nosotros">Sobre Nosotros</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Horarios</h3>
+                    <p>Lunes a Domingo<br>11:00 AM - 10:00 PM</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Síguenos</h3>
+                    <div class="redes-footer">
+                        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://tiktok.com" target="_blank"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 El Pollo Dorado. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
